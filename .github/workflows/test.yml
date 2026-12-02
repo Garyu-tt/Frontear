@@ -2,7 +2,7 @@ name: Engine tests
 on:
   pull_request:
   push:
-    branches: [main, "feat/microkernel-r01"]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -19,3 +19,19 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run real DOM acceptance
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/frontear-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/test/browser.html >/dev/null
+          timeout 45s google-chrome --headless --disable-gpu --no-sandbox --dump-dom http://127.0.0.1:8765/test/browser.html > /tmp/frontear-dom.html
+          cat /tmp/frontear-dom.html
+          grep -F '<output id="result">PASS</output>' /tmp/frontear-dom.html
