@@ -1,0 +1,17 @@
+{
+  "name": "frontear",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/kernel.js",
+    "./scene": "./src/plugins/scene.js",
+    "./dom": "./src/plugins/dom.js"
+  }
+}

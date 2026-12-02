@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontear R01</title><body style="margin:0;background:#111827;color:#f8fafc;font-family:system-ui">
+<main id="root"></main>
+<script type="module">
+import {createKernel} from "../src/kernel.js";
+import {scenePlugin} from "../src/plugins/scene.js";
+import {domPlugin} from "../src/plugins/dom.js";
+const kernel=createKernel(); kernel.install(scenePlugin);kernel.install(domPlugin);
+let count=0;
+const scene=()=>({version:1,root:{id:"root",kind:"column",style:{padding:"2rem",gap:"1rem","max-width":"40rem",margin:"auto"},children:[
+{id:"title",kind:"heading",text:"Frontear"},
+{id:"label",kind:"paragraph",text:"A UI rendered by an independent plugin."},
+{id:"counter",kind:"text",text:"Actions: "+count},
+{id:"button",kind:"button",text:"Dispatch action",action:"increment",style:{padding:"1rem",background:"#a5b4fc",color:"#111827",border:"0","border-radius":"8px",cursor:"pointer"}}
+]}});
+const view=kernel.get("render.dom.v1").mount(document.querySelector("#root"),scene(),action=>{
+ if(action==="increment"){count++;view.update(scene());}
+});
+</script></body></html>
