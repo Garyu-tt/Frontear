@@ -59,3 +59,15 @@ test("DOM mount, event, atomic invalid update and cleanup",()=>{
   k.uninstall("frontear.dom");assert.deepEqual(host.children,[]);
   assert.throws(()=>mount.update(scene),/disposed/);
 });
+
+test("stale render service and detached actions are revoked",()=>{
+  const k=createKernel(); k.install(scenePlugin); k.install(domPlugin);
+  const service=k.get("render.dom.v1"), host=fakeHost(), calls=[];
+  const scene={version:1,root:{id:"a",kind:"button",action:"go"}};
+  const mount=service.mount(host,scene,()=>calls.push("go"));
+  const old=host.children[0];
+  mount.update(scene); old.listeners.click(); assert.deepEqual(calls,[]);
+  const current=host.children[0];
+  k.uninstall("frontear.dom"); current.listeners.click(); assert.deepEqual(calls,[]);
+  assert.throws(()=>service.mount(host,scene),/Renderer disposed/);
+});
