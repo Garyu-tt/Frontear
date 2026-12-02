@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Frontear browser test</title>
+<body><main id="root"></main><output id="result">PENDING</output>
+<script type="module">
+import {createKernel} from "../src/kernel.js";
+import {scenePlugin} from "../src/plugins/scene.js";
+import {domPlugin} from "../src/plugins/dom.js";
+const result=document.querySelector("#result");
+try{
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ const k=createKernel();k.install(scenePlugin);k.install(domPlugin);
+ const host=document.querySelector("#root"),calls=[];
+ const a={id:"a",kind:"button",text:"A",action:"first",style:{color:"red"}};
+ const b={id:"b",kind:"button",text:"B",action:"second"};
+ const s=(children,text)=>({version:1,root:{id:"r",kind:"row",text,children}});
+ const m=k.get("render.dom.v1").mount(host,s([a,b],"prefix"),x=>calls.push(x));
+ const root=host.firstElementChild,first=root.children[0],second=root.children[1],prefix=root.firstChild;
+ first.focus();check(document.activeElement===first,"initial focus");
+ m.update(s([{...a,text:"A2",action:"changed",style:{}},b],"next"));
+ check(root.children[0]===first && document.activeElement===first,"identity and focus");
+ check(root.firstChild===prefix && root.textContent==="nextA2B","text");
+ check(first.style.color==="","style removal");first.click();check(calls.join()==="changed","action");
+ second.focus();m.update(s([b,a],"next"));
+ check(root.children[0]===second && document.activeElement===second,"reorder and focus");
+ let rejected=false;try{m.update(s([a,{id:"bad",kind:"missing"}]))}catch{rejected=true}
+ check(rejected && root.children[0]===second,"preflight");
+ m.update(s([a]));second.click();check(calls.join()==="changed","stale click");
+ k.uninstall("frontear.dom");first.click();check(host.childNodes.length===0 && calls.join()==="changed","dispose");
+ result.textContent="PASS";
+}catch(e){result.textContent="FAIL: "+e.message;}
+</script></body></html>
