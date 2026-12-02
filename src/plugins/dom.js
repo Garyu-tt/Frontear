@@ -8,12 +8,15 @@ export const domPlugin = Object.freeze({
   activate({get}) {
     const {validate} = get("scene.v1");
     const mounts = new Set();
+    let loaded = true;
     function mount(host, scene, onAction = () => {}) {
+      if (!loaded) throw new Error("Renderer disposed");
       if (!host?.ownerDocument || typeof host.replaceChildren !== "function" ||
           typeof onAction !== "function") throw new TypeError("Invalid mount");
       if ([...mounts].some(m => m.host === host)) throw new Error("Host already mounted");
       const doc = host.ownerDocument;
-      function build(n) {
+      let generation = 0;
+      function build(n, version) {
         const tag = tags.get(n.kind);
         if (!tag) throw new Error("Unsupported DOM kind: " + n.kind);
         const el = doc.createElement(tag);
@@ -26,17 +29,19 @@ export const domPlugin = Object.freeze({
         if (n.text !== undefined) el.textContent = n.text;
         if (n.action !== undefined) {
           if (tag !== "button") throw new Error("Actions require a button in DOM v1");
-          el.addEventListener("click", () => onAction(n.action, n.id));
+          el.addEventListener("click", () => { if (active && generation === version) onAction(n.action, n.id); });
         }
-        for (const child of n.children ?? []) el.appendChild(build(child));
+        for (const child of n.children ?? []) el.appendChild(build(child, version));
         return el;
       }
       let active = true;
       function update(next) {
         if (!active) throw new Error("Mount disposed");
         validate(next);
-        const root = build(next.root);
+        const version = generation + 1;
+        const root = build(next.root, version);
         host.replaceChildren(root);
+        generation = version;
       }
       const record = {host, dispose() {
         if (!active) return;
@@ -49,6 +54,6 @@ export const domPlugin = Object.freeze({
       return Object.freeze({update, dispose: record.dispose});
     }
     return {services: {"render.dom.v1": Object.freeze({mount})},
-      dispose() { for (const record of [...mounts]) record.dispose(); }};
+      dispose() { for (const record of [...mounts]) record.dispose(); loaded = false; }};
   }
 });
