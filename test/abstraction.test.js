@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAbstractionLab} from '../src/abstraction.js';
+test('mines recurring proper subexpressions from disjoint training tasks and selects only on development',()=>{const l=createAbstractionLab(),s=l.train();assert.equal(new Set(Object.values(s.split).flat()).size,60);assert.ok(s.ranked.length>0);assert.ok(s.ranked.every(x=>x.support>=2&&x.size>=2));assert.equal(s.selected.length,s.selection.slice().sort((a,b)=>b.solved-a.solved||a.work-b.work||a.n-b.n)[0].n);assert.deepEqual(l.train(),s)});
+test('all held-out functions are independently verified for two seeds; audit cannot change bank',()=>{for(const seed of [12012,12123]){const l=createAbstractionLab(seed),s=l.train(),a=l.audit();assert.equal(a.cold.solved,24);assert.equal(a.warm.solved,24);assert.equal(a.all.solved,24);assert.ok(a.overhead>0);assert.deepEqual(l.train(),s);assert.ok(a.warm.rows.every(x=>x.verification>0))}});
+test('bounded deterministic synthesis and input validation',()=>{const l=createAbstractionLab();assert.throws(()=>l.audit());l.train();assert.deepEqual(createAbstractionLab().train(),l.train());const r=l.solve(150,1);assert.equal(r.solved,false);assert.equal(r.probes,1);assert.equal(l.solve(150).solved,true);assert.throws(()=>l.solve(256));assert.throws(()=>createAbstractionLab(-1))});

@@ -1,6 +1,6 @@
 {
   "name": "frontear",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "interaction": "node scripts/interaction.js",
     "meta": "node scripts/meta.js",
     "recursive": "node scripts/recursive.js",
-    "compiler": "node scripts/compiler.js"
+    "compiler": "node scripts/compiler.js",
+    "abstraction": "node scripts/abstraction.js"
   },
   "engines": {
     "node": ">=20"
@@ -24,6 +25,7 @@
     "./interaction": "./src/interaction.js",
     "./metacognition": "./src/metacognition.js",
     "./recursive": "./src/recursive.js",
-    "./compiler": "./src/compiler.js"
+    "./compiler": "./src/compiler.js",
+    "./abstraction": "./src/abstraction.js"
   }
 }

@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Neural Compiler R11
+# Frontear — Neural UI / Abstraction R12
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -35,5 +35,8 @@ Run `npm run recursive` or open `/recursive/`. The outer loop mutates the resear
 ## R11 Neural Compiler
 Run `npm run compiler`. A bounded semantic enumerator synthesizes three-input Boolean functions from NAND and argument references, using previously verified functions as callable macros with argument substitution. A separate scalar interpreter exhaustively verifies all eight inputs before publication. The library is a dependency DAG, supports validated atomic restore, and has bounded interpreter depth and execution steps. Search is deterministic, restricted to a small Boolean domain, and does not execute arbitrary code. The curriculum compares cold enumeration with reusable abstractions on identical specifications, reporting candidate probes and abstract expression costs; macro evaluation is more expensive per probe, so probe counts are not equivalent to elapsed time or total compute. Specifications are externally authored, not autonomously invented. No neural program synthesizer yet: this is a symbolic computational organ intended to be guided by the learned researcher later.
 
-## Roadmap R12
-Automatic abstraction selection, cost-aware reuse, broader task domains, independent transfer benchmark and integration with the learned researcher.
+## R12 Abstraction
+Run `npm run abstraction`. For each seed, split 60 distinct three-input Boolean specifications into 24 training, 12 development and 24 audit tasks. Discover recurring proper NAND subexpressions in synthesized training programs, merge by truth table and rank by support times structural savings. Exhaustively verify candidate macros, compile all 27 argument substitutions into a deduplicated semantic table, then select a prefix of the ranked library using development work only. Audit compares cold search, selected macros and the largest prefix on identical unseen specifications. Reports include candidate probes, scalar interpreter steps for preparation and final verification, discovery and selection overhead, and full-cost ratio. The work sum is an explicitly approximate counter of heterogeneous operations; it excludes bookkeeping, subtree hashing and some mining costs and is not wall-clock performance. All inputs of each Boolean function are checked; independent specifications are within the same domain, not cross-domain transfer. Symbolic synthesis is not neural reasoning, and this module is not yet controlled by R09/R10. No claim of accelerating recursive improvement.
+
+## Roadmap R13
+Transfer learned abstractions across larger domains, measure runtime and full amortized costs, and connect the learned researcher to abstraction selection.
