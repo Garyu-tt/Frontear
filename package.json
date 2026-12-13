@@ -1,6 +1,6 @@
 {
   "name": "frontear",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -21,7 +21,8 @@
     "universal": "node scripts/universal.js",
     "discovery": "node scripts/discovery.js",
     "distributed": "node scripts/distributed.js",
-    "evolution": "node scripts/evolution.js"
+    "evolution": "node scripts/evolution.js",
+    "language": "node scripts/language.js"
   },
   "engines": {
     "node": ">=20"
@@ -46,6 +47,7 @@
     "./universal": "./src/universal.js",
     "./discovery": "./src/discovery.js",
     "./distributed": "./src/distributed.js",
-    "./evolution": "./src/evolution.js"
+    "./evolution": "./src/evolution.js",
+    "./language": "./src/language.js"
   }
 }
