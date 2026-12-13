@@ -33,7 +33,7 @@ export function createLanguage(initial=[]){
 
 export function runLanguageEvolution(seed=23023,{generations=3,budget=6000}={}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Number.isInteger(generations)||generations<1||generations>5||!Number.isInteger(budget)||budget<50||budget>60000)throw Error("Invalid experiment");
- const source=evolveAlgorithms(seed^0x22022,{generations:3,budget}),copy=x=>JSON.parse(JSON.stringify(x));
+ const source=evolveAlgorithms(seed%2?22022:22023,{generations:3,budget}),copy=x=>JSON.parse(JSON.stringify(x));
  const inherited=new Map();
  function extract(program,pool){
  function walk(p){
