@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Interaction Lab R08
+# Frontear — Neural UI / Metacognition R09
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -26,5 +26,8 @@ Run `npm run engram -- .engram.json 3` repeatedly to resume research, or open `/
 ## R08 Interaction Lab
 Open `/interaction/` or run `npm run interaction`. The lab uses a six-weight pairwise neural ranker, with a context/intent/priority heuristic as the initial reference. It searches three learning rates, promotes only on fresh simulated scenario gates with no mean rank regression per goal/width group, and reports a separate 240-scenario audit. All actions remain reachable through the independent verifier. Interactive browser tasks record actual click count, wrong selections and elapsed time; completed tasks are only retained for local in-memory learning when the user opts in. No telemetry leaves the page. Layout stays frozen while a task is active. Simulated inspections are target rank, not measured human time or accessibility compliance. The fixture target rule is authored, not discovered; benchmark performance does not establish real-world usability. The new ranker is an isolated experimental surface; the original Neural UI continues to use its R05 engine. Browser UI not independently tested in this revision.
 
-## Roadmap R09
-Learn experiment selection from evidence, connect opt-in interaction observations to the main neural surface, add real browser end-to-end tests, efficient checkpoints and total-cost accounting.
+## R09 Metacognition
+Open `/meta/` or run `npm run meta`. A 32-weight contextual linear value model learns predicted log error reduction for eight fixed genome candidates across three task families. The scheduler cycles task families, forces action coverage and then uses an optimistic learned score. Each round has a paired strong reference and a random-search control on identical seeds. Both arms are charged for reference and candidate training even where the implementation shares the reference. A separate 12-seed audit per family compares greedy learned recommendations, the best observed random-search candidate, the strong reference and plain training. Audit never trains the policy. The main demo can propose learned genomes to the existing gated engine; no unchecked policy replacement occurs. Reported work is weight updates, not total FLOPS or elapsed time. Fixed task families, fixed candidate catalog, in-memory meta-policy and synthetic tasks remain limitations. Browser E2E and R08 feedback integration are still pending. No claim that the learned scheduler is superior without audit evidence.
+
+## Roadmap R10
+Recursive optimization of the experiment selector itself under matched total trial budgets, more seeds and adaptive task selection, durable meta-policy memory, browser E2E and real interaction feedback.

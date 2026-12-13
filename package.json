@@ -1,13 +1,14 @@
 {
   "name": "frontear",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
     "research": "node scripts/research.js",
     "engram": "node scripts/engram.js",
-    "interaction": "node scripts/interaction.js"
+    "interaction": "node scripts/interaction.js",
+    "meta": "node scripts/meta.js"
   },
   "engines": {
     "node": ">=20"
@@ -18,6 +19,7 @@
     "./scientist": "./src/scientist.js",
     "./engram": "./src/engram.js",
     "./researcher": "./src/researcher.js",
-    "./interaction": "./src/interaction.js"
+    "./interaction": "./src/interaction.js",
+    "./metacognition": "./src/metacognition.js"
   }
 }
