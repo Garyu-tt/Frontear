@@ -1,6 +1,6 @@
 {
   "name": "frontear",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,7 +20,8 @@
     "noosphere": "node scripts/noosphere.js",
     "universal": "node scripts/universal.js",
     "discovery": "node scripts/discovery.js",
-    "distributed": "node scripts/distributed.js"
+    "distributed": "node scripts/distributed.js",
+    "evolution": "node scripts/evolution.js"
   },
   "engines": {
     "node": ">=20"
@@ -44,6 +45,7 @@
     "./noosphere": "./src/noosphere.js",
     "./universal": "./src/universal.js",
     "./discovery": "./src/discovery.js",
-    "./distributed": "./src/distributed.js"
+    "./distributed": "./src/distributed.js",
+    "./evolution": "./src/evolution.js"
   }
 }

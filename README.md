@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Distributed Intelligence R21
+# Frontear — Neural UI / Algorithmic Evolution R22
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -65,5 +65,8 @@ Run `npm run discovery`. Given a known finite alphabet (2–5 values), opaque na
 ## R21 Distributed Intelligence
 Run `npm run distributed`. Actual Node worker threads compute disjoint triangular NAND pair ranges over a read-only snapshot of the R17 verified graph. A single coordinator validates shard ranges and proposed proofs before deterministic merging, retains provenance, rejects malformed results and independently checks completed tasks. Worker counts, batch sizes, candidate budgets, per-request deadlines and V8 old-generation heap size are bounded; worker errors abort the run and workers are terminated. Compare one inline worker with three real threads on identical targets, budgets and batch sizes. Report probes, duplicate proposals, transferred input values, publication/verification checks and measured wall time (excluding final worker shutdown). The local reference run solved 61/64 in both arms; three workers were slower on this fine-grained workload. Whole graph snapshots, serialization, startup and duplicate proposals dominate simple NAND computations. The worker protocol checks correctness of returned proofs, not completeness against a malicious omission. Workers are trusted local threads, not security sandboxes or network nodes. No multi-host execution, crash recovery, persistent cursor or connection to external Noosphere. R19/R20 adapters and R18 policy are not wired into this parallel coordinator yet.
 
-## Roadmap R22
-Generate and verify new research algorithms, choose workload granularity from measured costs, implement incremental graph deltas and extend execution to generic finite-algebra tasks.
+## R22 Algorithmic Evolution
+Run `npm run evolution`. A bounded executable strategy DSL combines persistent expansion, inverse pair search and exact inverse lookup by free-bit subset enumeration. Programs can sequence phases and branch on target density, memory size and remaining budget. Structural mutation replaces subtrees, inserts sequences or conditional branches; every candidate has bounded syntax and resource allowance, and all use the R17 proof graph and independent verifier. Three generations compare six candidates on separate 12-target fit sets; a fresh 12-target gate must confirm higher coverage or >1% lower work at equal coverage before replacement. A separate 24-target stream compares evolved and five fixed strategies per seed. Exact target tables are disjoint within each run (not modulo input permutation). Research cost charges every evaluated program; work counts candidate/lookup operations, proof checks and DSL dispatches, excluding some bookkeeping and elapsed time. The primitive operators, features and mutation rules are authored, not themselves invented; this is bounded symbolic program evolution, not general autonomous algorithm invention. R21 worker transport and R19 domain adapters are not yet integrated into this lab.
+
+## Roadmap R23
+Extend the strategy language with reusable verified subprograms and compositional abstractions; preserve research state and test transfer across finite domains.
