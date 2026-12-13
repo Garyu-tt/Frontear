@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Metacognition R09
+# Frontear — Neural UI / Recursive Intelligence R10
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -29,5 +29,8 @@ Open `/interaction/` or run `npm run interaction`. The lab uses a six-weight pai
 ## R09 Metacognition
 Open `/meta/` or run `npm run meta`. A 32-weight contextual linear value model learns predicted log error reduction for eight fixed genome candidates across three task families. The scheduler cycles task families, forces action coverage and then uses an optimistic learned score. Each round has a paired strong reference and a random-search control on identical seeds. Both arms are charged for reference and candidate training even where the implementation shares the reference. A separate 12-seed audit per family compares greedy learned recommendations, the best observed random-search candidate, the strong reference and plain training. Audit never trains the policy. The main demo can propose learned genomes to the existing gated engine; no unchecked policy replacement occurs. Reported work is weight updates, not total FLOPS or elapsed time. Fixed task families, fixed candidate catalog, in-memory meta-policy and synthetic tasks remain limitations. Browser E2E and R08 feedback integration are still pending. No claim that the learned scheduler is superior without audit evidence.
 
-## Roadmap R10
-Recursive optimization of the experiment selector itself under matched total trial budgets, more seeds and adaptive task selection, durable meta-policy memory, browser E2E and real interaction feedback.
+## R10 Recursive Intelligence
+Run `npm run recursive` or open `/recursive/`. The outer loop mutates the research policy itself: shared versus task-local learning, exploration, prior, learning rate, and adaptive allocation of task trials. Each candidate trains an inner value model and is ranked on downstream held-out prediction quality relative to task-specific known genome references; a fresh meta gate must confirm improvement before replacement. Six separate audit episodes compare the evolved policy with the initial learned policy, uniform random search, and the fixed reference. Each arm has 18 paired trials per episode, plus three paired endpoint measurements. Work counts include logical reference/candidate training and endpoint evaluation; deterministic caching saves actual duplicate computation, and audit cache work is reported separately. Meta search cost is additional and reported in full in logical weight updates, not wall-clock/FLOPS. No unrestricted code synthesis, autonomous deployment, or singularity claim. The operator catalog and task generators are fixed; results are synthetic, audit seeds are fixed and should be retired if used to steer later revisions. Browser UI untested.
+
+## Roadmap R11
+Measure amortized improvement over full research budgets, evolve reusable program representations, introduce real interaction outcomes and preserve validated knowledge across tasks.
