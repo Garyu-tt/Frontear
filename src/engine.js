@@ -1,4 +1,4 @@
-export function createFrontier(seed=42){
+export function createFrontier(seed=42,{family="linear"}={}){
  let r=seed>>>0;
  const rand=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -6,10 +6,15 @@ export function createFrontier(seed=42){
  const clone=x=>JSON.parse(JSON.stringify(x));
  const pick=a=>a[Math.floor(rand()*a.length)];
  const ops=["grow","prune","fast","slow","momentum","jitter","train"];
+ if(!["linear","interaction","threshold"].includes(family))throw Error("Unknown family");
  function init(){const row=n=>Array.from({length:n},()=>rand()-.5);return {w:[row(7),row(7)],v:[row(3),row(3),row(3)],lr:.2,mu:0}}
  function size(m){return 10*m.w.length+3}
  function forward(m,x){const h=m.w.map(w=>sig(w[6]+x.reduce((s,v,j)=>s+v*w[j],0)));return {h,y:m.v.map(w=>sig(w[h.length]+h.reduce((s,v,j)=>s+v*w[j],0)))}}
- function data(n){return Array.from({length:n},()=>{const x=Array.from({length:6},rand);return {x,y:[sig(-2+3*x[0]+2*x[1]+x[2]),sig(-2+3*x[3]+x[1]),sig(-2+2*x[0]+2*x[4]+x[5])]}})}
+ function data(n){return Array.from({length:n},()=>{const x=Array.from({length:6},rand);let y;
+ if(family==="interaction")y=[sig(-3+5*x[0]*x[1]+2*x[2]),sig(-3+5*x[3]*x[1]+x[5]),sig(-2+4*x[0]*x[4]+x[5])];
+ else if(family==="threshold")y=[sig(12*(x[0]+x[1]-1)),sig(10*(x[3]-.5)),sig(9*(x[4]+x[5]-1))];
+ else y=[sig(-2+3*x[0]+2*x[1]+x[2]),sig(-2+3*x[3]+x[1]),sig(-2+2*x[0]+2*x[4]+x[5])];
+ return {x,y}})}
  function loss(m,d){return d.reduce((s,a)=>s+forward(m,a.x).y.reduce((t,y,i)=>t+(y-a.y[i])**2,0),0)/(3*d.length)}
  const fit=data(128),selection=data(64),audit=data(96);
  function train(m,d,budget){let n=Math.floor(budget/size(m)),wv=m.w.map(w=>w.map(()=>0)),vv=m.v.map(w=>w.map(()=>0));
@@ -32,10 +37,13 @@ export function createFrontier(seed=42){
  if(mode===0&&g.length<6)g.splice(i,0,pick(ops));else if(mode===1&&g.length>1)g.splice(i,1);else g[i]=pick(ops);return g}
  function snapshot(){return {attempt,accepted,genome:genome.slice(),params:size(model),hidden:model.w.length,work,mse:loss(model,audit),lr:model.lr,optimizer:model.mu?"Momentum":"SGD",memory:clone(memory),history:history.slice()}}
  history.push(loss(model,audit));
- function evolve(){attempt++;const gate=data(64),old=model;
+ function evolve({genomes=null,budget=25000}={}){
+ if(!Number.isInteger(budget)||budget<100||budget>2000000)throw Error("Invalid budget");
+ if(genomes!==null&&(!Array.isArray(genomes)||!genomes.length||genomes.length>6||genomes.some(g=>!Array.isArray(g)||!g.length||g.length>6||g.some(op=>!ops.includes(op)))))throw Error("Invalid genome");
+ attempt++;const gate=data(64),old=model;
  let best=null;
- const candidates=[["train"],genome.slice(),...Array.from({length:4},proposal)];
- for(const g of candidates){const m=clone(old);apply(m,g);work+=train(m,fit,25000);const score=quality(m,selection);if(Number.isFinite(score)&&(!best||score<best.score))best={g,m,score}}
+ const candidates=genomes===null?[["train"],genome.slice(),...Array.from({length:4},proposal)]:genomes.map(g=>g.slice());
+ for(const g of candidates){const m=clone(old);apply(m,g);work+=train(m,fit,budget);const score=quality(m,selection);if(Number.isFinite(score)&&(!best||score<best.score))best={g,m,score}}
  const pass=best&&best.score<quality(old,selection)-1e-8&&quality(best.m,gate)<quality(old,gate)-1e-8;
  if(pass){model=best.m;genome=best.g;accepted++;memory.push({attempt,genome:genome.slice(),selectionGain:quality(old,selection)-best.score});if(memory.length>64)memory.shift()}
  history.push(loss(model,audit));return {...snapshot(),pass:!!pass}}
