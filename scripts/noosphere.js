@@ -1,0 +1,4 @@
+import {readFileSync,writeFileSync,renameSync,unlinkSync} from 'node:fs';
+import {createNoosphere,restoreNoosphere,runNoosphereBenchmark} from '../src/noosphere.js';
+const [path,target,owner='cli']=process.argv.slice(2);
+if(!path){for(const seed of [18018,18019])console.log(JSON.stringify(runNoosphereBenchmark(seed),null,2));}else{if(target===undefined||! /^(?:0x[0-9a-f]{1,4}|[0-9]{1,5})$/i.test(target))throw Error('Expected a 16-bit truth table');let k;try{k=restoreNoosphere(JSON.parse(readFileSync(path,'utf8')))}catch(e){if(e.code!=='ENOENT')throw e;k=createNoosphere()}const row=k.solve(Number(target),owner),temp=path+'.tmp-'+process.pid;writeFileSync(temp,JSON.stringify(k.snapshot()),{flag:'wx'});try{renameSync(temp,path)}catch(e){unlinkSync(temp);throw e}console.log(JSON.stringify({row,stats:k.stats()},null,2))}
