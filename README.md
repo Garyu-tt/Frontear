@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Abstraction R12
+# Frontear — Neural UI / Knowledge Transfer R13
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -38,5 +38,8 @@ Run `npm run compiler`. A bounded semantic enumerator synthesizes three-input Bo
 ## R12 Abstraction
 Run `npm run abstraction`. For each seed, split 60 distinct three-input Boolean specifications into 24 training, 12 development and 24 audit tasks. Discover recurring proper NAND subexpressions in synthesized training programs, merge by truth table and rank by support times structural savings. Exhaustively verify candidate macros, compile all 27 argument substitutions into a deduplicated semantic table, then select a prefix of the ranked library using development work only. Audit compares cold search, selected macros and the largest prefix on identical unseen specifications. Reports include candidate probes, scalar interpreter steps for preparation and final verification, discovery and selection overhead, and full-cost ratio. The work sum is an explicitly approximate counter of heterogeneous operations; it excludes bookkeeping, subtree hashing and some mining costs and is not wall-clock performance. All inputs of each Boolean function are checked; independent specifications are within the same domain, not cross-domain transfer. Symbolic synthesis is not neural reasoning, and this module is not yet controlled by R09/R10. No claim of accelerating recursive improvement.
 
-## Roadmap R13
-Transfer learned abstractions across larger domains, measure runtime and full amortized costs, and connect the learned researcher to abstraction selection.
+## R13 Knowledge Transfer
+Run `npm run transfer`. R12 discovers three-input NAND abstractions; R13 imports its ranked library without modifying the source, adapts a prefix on five four-input development specifications and evaluates on nine distinct four-input audit specifications, each depending on all four arguments. The bounded enumerator can use the imported functions on any three of four inputs (including repeats), then compose them with NAND. Both cold and warm arms receive 180,000 candidate probes per specification. Solved programs are verified on all 16 scalar assignments and 256 deterministic eight-bit word tuples against separately specified bit-by-bit expected outputs. This demonstrates transfer to larger Boolean arity and bitwise word execution, not arbitrary cross-disciplinary reasoning or arithmetic with carry between bit lanes. Audit measures coverage before cost; failed searches consume their budget. Work sums probes, preparation interpreter steps and scalar verification steps; additional word-validation steps and discovery/adaptation costs are reported separately, not wall-clock. This is symbolic enumeration, not a neural selector, and the authored development and audit fixtures are small. No unrestricted code execution or automatic deployment.
+
+## Roadmap R14
+Generate useful experimental specifications automatically, test held-out transfer with varied domains and seeds, connect neural selection to verified symbolic operators, and report full runtime costs.

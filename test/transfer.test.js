@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTransferLab} from '../src/transfer.js';
+test('source abstractions transfer to disjoint four-input specifications under a fixed budget',()=>{const l=createTransferLab(),s=l.train(),a=l.audit();assert.equal(new Set([...s.developmentTruth,...s.auditTruth]).size,s.developmentTruth.length+s.auditTruth.length);assert.ok(s.auditTruth.every(t=>[0,1,2,3].every(j=>Array.from({length:16},(_,i)=>i).some(i=>((t>>i)&1)!==((t>>(i^(1<<j)))&1)))));assert.ok(a.cold.solved>0&&a.warm.solved>0);for(const arm of [a.cold,a.warm]){assert.ok(arm.rows.every(x=>x.probes<=a.budgetPerTask));assert.equal(arm.wordCases,arm.solved*256);assert.ok(arm.rows.filter(x=>x.solved).every(x=>x.verification>0&&x.wordCases===256))}assert.equal(s.bank.length,s.selection.slice().sort((a,b)=>b.solved-a.solved||a.work-b.work||a.n-b.n)[0].n);assert.deepEqual(l.train(),s);assert.ok(a.sourceOverhead>0&&a.adaptationWork>0)});
+test('audit before training is rejected',()=>{assert.throws(()=>createTransferLab().audit())});
