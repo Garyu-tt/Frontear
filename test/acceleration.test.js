@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAccelerationLab} from '../src/acceleration.js';
+test('unique tasks, matched probe ceilings, verified output and cumulative accounting',()=>{for(const seed of [16016,16017]){const a=createAccelerationLab(seed).run();assert.equal(new Set(a.targets).size,48);for(const [name,v] of Object.entries(a.arms)){assert.ok(v.rows.every(r=>r.probes<=a.budget&&(!r.solved||r.verification>0)));assert.ok(v.probes+(name==='eager'?v.setup:0)<=48*a.budget);assert.equal(v.fullWork,v.setup+v.acquisition+a.generationWork+v.requestWork);assert.equal(v.blocks.at(-1).cumulativeCost,v.fullWork)}assert.ok(a.arms.persistent.solved>=a.arms.cold.solved);assert.ok(a.arms.learnedLibrary.acquisition>0)}});
+test('deterministic frontier and limit validation',()=>{const a=createAccelerationLab(42,{blocks:2,blockSize:4,budget:1000});assert.deepEqual(a.run(),a.run());assert.deepEqual(a.run(),createAccelerationLab(42,{blocks:2,blockSize:4,budget:1000}).run());assert.throws(()=>createAccelerationLab(-1));assert.throws(()=>createAccelerationLab(42,{budget:0}))});

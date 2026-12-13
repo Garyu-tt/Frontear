@@ -1,6 +1,6 @@
 {
   "name": "frontear",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "abstraction": "node scripts/abstraction.js",
     "transfer": "node scripts/transfer.js",
     "curriculum": "node scripts/curriculum.js",
-    "predictive": "node scripts/predictive.js"
+    "predictive": "node scripts/predictive.js",
+    "acceleration": "node scripts/acceleration.js"
   },
   "engines": {
     "node": ">=20"
@@ -32,6 +33,7 @@
     "./abstraction": "./src/abstraction.js",
     "./transfer": "./src/transfer.js",
     "./curriculum": "./src/curriculum.js",
-    "./predictive": "./src/predictive.js"
+    "./predictive": "./src/predictive.js",
+    "./acceleration": "./src/acceleration.js"
   }
 }
