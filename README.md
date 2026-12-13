@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Engram R07
+# Frontear — Neural UI / Interaction Lab R08
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -23,5 +23,8 @@ Open `/research/` or run `npm run research`. The bounded researcher chooses a sy
 ## R07 Engram
 Run `npm run engram -- .engram.json 3` repeatedly to resume research, or open `/research/`. Unique verified genomes form a DAG of first-discovery provenance; repeat evidence is recorded separately. Candidate generation reuses and recombines known genomes. A fresh paired gate against the current incumbent is required for promotion; the default incumbent is the strong known Momentum + FAST reference. The separate audit compares against both ordinary training and that strong reference. Checkpoints are versioned, restored by deterministic replay and rejected on inconsistency; replay recomputes experiments and is not free, and the seed is not authentication. CLI writes use atomic replacement for a single writer; browser storage is local and untrusted. The 24-round limit bounds replay. Browser UI and real interaction outcomes are not independently tested. Research costs exclude replay, inference and validation; no claim of end-to-end compute superiority.
 
-## Roadmap R08
-Real UI interaction benchmarks, efficient validated checkpoints, learned experiment selection, total-cost comparison and incremental rendering.
+## R08 Interaction Lab
+Open `/interaction/` or run `npm run interaction`. The lab uses a six-weight pairwise neural ranker, with a context/intent/priority heuristic as the initial reference. It searches three learning rates, promotes only on fresh simulated scenario gates with no mean rank regression per goal/width group, and reports a separate 240-scenario audit. All actions remain reachable through the independent verifier. Interactive browser tasks record actual click count, wrong selections and elapsed time; completed tasks are only retained for local in-memory learning when the user opts in. No telemetry leaves the page. Layout stays frozen while a task is active. Simulated inspections are target rank, not measured human time or accessibility compliance. The fixture target rule is authored, not discovered; benchmark performance does not establish real-world usability. The new ranker is an isolated experimental surface; the original Neural UI continues to use its R05 engine. Browser UI not independently tested in this revision.
+
+## Roadmap R09
+Learn experiment selection from evidence, connect opt-in interaction observations to the main neural surface, add real browser end-to-end tests, efficient checkpoints and total-cost accounting.
