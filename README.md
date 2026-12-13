@@ -1,4 +1,4 @@
-# Frontear — Neural UI / Autonomous Scientist R06
+# Frontear — Neural UI / Engram R07
 
 Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
@@ -20,5 +20,8 @@ This is a consolidated reimplementation, not byte-identical copies of earlier ch
 ## R06 Autonomous Scientist
 Open `/research/` or run `npm run research`. The bounded researcher chooses a synthetic task family (coverage first), proposes composite genomes using its accepted library, compares on paired seeds and accepts only after a fresh three-seed gate improves mean MSE by >1%. A separate eight-seed audit per family is read-only and never used by selection. Accepted operators can be proposed to the live R05 engine, which retains its independent gate. The research log records hypotheses, candidates, costs, and acceptance evidence. The audit compares approximate deployment budgets, not total amortized research cost or wall-clock FLOPS; research and audit costs are reported separately. Tasks are synthetic, operator primitives and family selection are fixed, memory is in-process, and browser integration has not been independently tested.
 
-## Roadmap R07
-Persist and reload verified experiment memory, add real interaction benchmarks, compare total compute against stronger baselines and add incremental rendering. Keep the verifier independent.
+## R07 Engram
+Run `npm run engram -- .engram.json 3` repeatedly to resume research, or open `/research/`. Unique verified genomes form a DAG of first-discovery provenance; repeat evidence is recorded separately. Candidate generation reuses and recombines known genomes. A fresh paired gate against the current incumbent is required for promotion; the default incumbent is the strong known Momentum + FAST reference. The separate audit compares against both ordinary training and that strong reference. Checkpoints are versioned, restored by deterministic replay and rejected on inconsistency; replay recomputes experiments and is not free, and the seed is not authentication. CLI writes use atomic replacement for a single writer; browser storage is local and untrusted. The 24-round limit bounds replay. Browser UI and real interaction outcomes are not independently tested. Research costs exclude replay, inference and validation; no claim of end-to-end compute superiority.
+
+## Roadmap R08
+Real UI interaction benchmarks, efficient validated checkpoints, learned experiment selection, total-cost comparison and incremental rendering.
