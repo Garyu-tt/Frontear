@@ -1,23 +1,21 @@
-# Frontear
+# Frontear — Neural UI / Neural Genome R05
 
-Independent, plugin-based UI engine. No application domain, mandatory framework or backend.
+Experimental neural interface engine for Noosphere. The UI is a projection of typed data and a small evolving neural network. No runtime dependencies.
 
-## R01 microkernel
+## Run
 
-- Platform-neutral ES module kernel: synchronous plugin ABI 1, service registry, declared service dependencies, activation and disposal.
-- Optional scene v1 plugin: serializable tree, stable node IDs, validation.
-- Optional DOM renderer: safe text rendering, CSS styling, semantic elements and action dispatch. No HTML injection.
-- Browser demo: serve the repository via `python3 -m http.server 8000` and open `/demo/`.
-- Run `npm test` with Node.js 22+ (no npm dependencies).
+```sh
+npm test
+python3 -m http.server 8000
+```
+Open http://localhost:8000/demo/. Add a typed value, change the goal, evolve the network or inject a structural fault.
 
-## Architecture rules
+## Implementation
+- R01–R03: learned ranking, sizing and detail, dynamic data, bounded growth/pruning, SGD/Momentum.
+- R04–R05: compositional genomes (up to six instructions), candidate selection, independent fresh acceptance samples, retained accepted genome history.
+- Independent structural verifier: rejects foreign/duplicate references, restores missing nodes and repairs invalid spans.
 
-The kernel must not import plugins, DOM, application code or third-party UI frameworks. Plugins use named, versioned services; no implicit global state. Install dependencies first, remove dependents first. Plugins are trusted code in the same process, not security sandboxes. Activation is synchronous; plugins must undo their own side effects if activation throws before returning a disposer. A disposer must be retry-safe. Failed disposal retains registry entries, but cannot undo arbitrary plugin side effects.
+This is a consolidated reimplementation, not byte-identical copies of earlier chat demos. The renderer and allowed mutation primitives remain deterministic. Training targets are synthetic; audit scores are descriptive, not proof of general usability, universal correctness, compute superiority, or technological singularity. Weight-update counts approximate training cost and exclude inference/validation. Demo actions only change local state. Browser UI not independently tested in this import.
 
-Scene documents and styles are trusted in R01. The DOM plugin uses textContent and an explicit tag mapping; no arbitrary HTML. Untrusted scene import and resource/CSS policies are future work. The initial renderer rebuilds its owned host subtree on update; it does not yet retain focus or reconcile nodes. Stable IDs are the foundation for future incremental rendering. No claim of Canvas/GPU parity, animation, layout portability or production readiness.
-
-Future plugins: retained renderer, layout, input, typography, accessibility, animation, Canvas/GPU, editor. Add contracts only when an actual implementation requires them. Existing experiments are preserved and are not dependencies.
-
-## Debt policy
-
-No domain logic in engine packages, no duplicated core abstractions, no placeholder implementations presented as complete, no framework lock-in. Each new service needs tests, a documented lifecycle and a real consumer. Changes to stable contracts require versioning and migration tests.
+## Roadmap R06
+Autonomous experiment selection, reusable learned operators, equal total-cost baselines, held-out real interaction tasks, persistence and incremental rendering. Keep the verifier independent of the evolving system.
