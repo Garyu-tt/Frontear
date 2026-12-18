@@ -1,0 +1,33 @@
+{
+  "project": "frontear",
+  "assets": [
+    {
+      "path": "docs/assets/brand/frontear-banner-dark.svg",
+      "sha256": "f8ab2ffcca57d6f7e882b218526b1bd5e22d87a1bd842c969f12b3d87b677b49"
+    },
+    {
+      "path": "docs/assets/brand/frontear-logo-dark.svg",
+      "sha256": "b93db132b6b6527bd66d9815633a0660a6425d5e71cf8f214007dd9a4e7c2425"
+    },
+    {
+      "path": "docs/assets/brand/frontear-architecture-dark.svg",
+      "sha256": "2554189f79dc2b22080e264beea36bfeb315108cae33aea7daee42a99c5ce073"
+    },
+    {
+      "path": "docs/assets/brand/frontear-banner-light.svg",
+      "sha256": "37747e28271470b22db34fd3afe6e344a2e9d7d1caed72ae4428459997579ede"
+    },
+    {
+      "path": "docs/assets/brand/frontear-logo-light.svg",
+      "sha256": "d270d491936bc917e0a1dd2cdfcea7002ac61457d61a0c3c22bf074361f22c8c"
+    },
+    {
+      "path": "docs/assets/brand/frontear-architecture-light.svg",
+      "sha256": "c81aab138ddf1b887b4fe7ddf2639a7ebfda93aa8c99bbd91e1eee0d0a95ea7a"
+    },
+    {
+      "path": "docs/assets/brand/frontear-social.svg",
+      "sha256": "6496f594cae8ac1c1e87c9e4504e7694ef9b710eeec6e19580ddfd431f741a32"
+    }
+  ]
+}
