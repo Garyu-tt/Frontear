@@ -1,0 +1,17 @@
+{
+  "repository": "Garyu-tt/Frontear",
+  "description": "Experimental adaptive interfaces and bounded learning/search systems with independent verification and reproducible finite-domain experiments.",
+  "homepage": "https://github.com/Garyu-tt",
+  "topics": [
+    "adaptive-ui",
+    "machine-learning",
+    "program-synthesis",
+    "research",
+    "javascript",
+    "frontear"
+  ],
+  "social_preview": "docs/assets/brand/frontear-social.svg",
+  "upload_png_sha256": "6c77da3d54fcc13fccaf14c32d1b66a2ab610cef047c962e7851d57135de4ae7",
+  "application_status": "prepared; final application recorded in the presentation PR",
+  "visibility": "public"
+}
